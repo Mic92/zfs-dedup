@@ -1,6 +1,23 @@
-{ pkgs, treefmt-nix }:
-treefmt-nix.lib.evalModule pkgs {
-  projectRootFile = "flake.nix";
-  programs.nixfmt.enable = true;
-  programs.rustfmt.enable = true;
+{ pkgs }:
+pkgs.treefmt.withConfig {
+  runtimeInputs = [
+    pkgs.nixfmt-rs
+    pkgs.rustfmt
+  ];
+  settings.formatter = {
+    nixfmt = {
+      command = "nixfmt";
+      includes = [ "*.nix" ];
+    };
+    rustfmt = {
+      command = "rustfmt";
+      options = [
+        "--config"
+        "skip_children=true"
+        "--edition"
+        "2024"
+      ];
+      includes = [ "*.rs" ];
+    };
+  };
 }

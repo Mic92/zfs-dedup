@@ -3,15 +3,12 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    treefmt-nix.url = "github:numtide/treefmt-nix";
-    treefmt-nix.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
     {
       self,
       nixpkgs,
-      treefmt-nix,
       ...
     }:
     let
@@ -33,15 +30,13 @@
         };
       });
 
-      formatter = eachSystem (
-        pkgs: (import ./nix/fmt.nix { inherit pkgs treefmt-nix; }).config.build.wrapper
-      );
+      formatter = eachSystem (pkgs: import ./nix/fmt.nix { inherit pkgs; });
 
       checks = eachSystem (
         pkgs:
         let
           zfs-dedup = pkgs.callPackage ./nix/package.nix { };
-          treefmt = import ./nix/fmt.nix { inherit pkgs treefmt-nix; };
+          treefmt = import ./nix/fmt.nix { inherit pkgs; };
         in
         {
           inherit zfs-dedup;
@@ -52,7 +47,7 @@
             doCheck = false;
             installPhase = "touch $out";
           });
-          formatting = treefmt.config.build.check self;
+          formatting = treefmt.check self;
         }
       );
     };
