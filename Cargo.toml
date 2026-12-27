@@ -13,7 +13,7 @@ redb = "4"
 anyhow = "1"
 lexopt = "0.3"
 tempfile = "3"
-mimalloc = "0.1.52"
+mimalloc = "3.7.3"
 
 [dev-dependencies]
 divan = "0.1"
